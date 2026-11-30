@@ -1,0 +1,74 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f5f0" />
+  <title>Tablero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section class="auth-screen" id="auth-screen">
+    <div class="auth-card">
+      <h1 id="auth-title">Que bueno verte.</h1>
+      <p class="auth-subtitle" id="auth-subtitle">Entra para volver a tu tablero.</p>
+      <button class="google-button" id="google-login" type="button"><span class="google-g">G</span> Continuar con Google</button>
+      <div class="auth-divider"><span>o con tu correo</span></div>
+      <form id="auth-form">
+        <label class="field-label" for="auth-email">Correo electrónico</label>
+        <input id="auth-email" type="email" autocomplete="email" placeholder="tu@correo.com" required />
+        <label class="field-label" for="auth-password">Contraseña</label>
+        <input id="auth-password" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo 6 caracteres" required />
+        <button class="auth-submit" id="auth-submit" type="submit">Iniciar sesión <span>?</span></button>
+      </form>
+      <p class="auth-toggle" id="auth-toggle">¿No tienes cuenta? <button type="button" id="toggle-auth-mode">Registrate</button></p>
+      <p class="auth-error" id="auth-error" role="alert" aria-live="polite"></p>
+      <p class="auth-privacy">Cada cuenta tiene su propio tablero privado.</p>
+    </div>
+  </section>  <main class="app-shell" id="app-shell" hidden>
+    <header class="topbar">
+      <div class="board-meta"><span class="user-email" id="user-email"></span><button class="logout-button" id="logout-button" type="button">Salir</button></div>
+    </header>
+
+    <section class="intro" aria-label="Tablero de notas">
+      <div class="intro-side"><span class="note-count" id="note-count">0</span><span class="count-label">notas en el tablero</span></div>
+    </section>
+
+    <section class="board-wrap" aria-label="Lienzo de notas">
+      <div class="board-grid" id="board" aria-live="polite">
+        <div class="empty-state" id="empty-state"><div class="empty-icon">?</div><strong>Tu tablero empieza aquí</strong><span>Añade una nota y deja que las ideas fluyan.</span></div>
+      </div>
+    </section>
+
+    <button class="fab" id="add-note" aria-label="Crear una nota"><span>+</span><span class="fab-label">Nueva nota</span></button>
+  </main>
+
+  <dialog class="editor-dialog" id="editor-dialog">
+    <form id="note-form" method="dialog">
+      <div class="dialog-top"><div><p class="eyebrow" id="editor-eyebrow">NUEVA IDEA</p><h2 id="editor-title">Escribe tu nota</h2></div><button type="button" class="icon-button" id="close-editor" aria-label="Cerrar">X</button></div>
+      <label class="field-label" for="note-text">Tu idea</label>
+      <textarea id="note-text" maxlength="500" placeholder="Lo que tienes en mente..." required></textarea>
+      <div class="form-bottom"><fieldset class="color-field"><legend class="field-label">Elige un color</legend><div class="swatches" id="swatches">
+        <label class="swatch swatch-green"><input type="radio" name="color" value="green" /><span></span><b>Verde</b></label>
+        <label class="swatch swatch-yellow"><input type="radio" name="color" value="yellow" checked /><span></span><b>Amarillo</b></label>
+        <label class="swatch swatch-pink"><input type="radio" name="color" value="pink" /><span></span><b>Rosa</b></label>
+        <label class="swatch swatch-blue"><input type="radio" name="color" value="blue" /><span></span><b>Azul</b></label>
+      </div></fieldset><button class="save-button" id="save-note" type="submit">Guardar nota <span>?</span></button></div>
+    </form>
+  </dialog>
+
+  <dialog class="confirm-dialog" id="delete-dialog">
+    <div class="confirm-icon">?</div><p class="eyebrow">CONFIRMAR ELIMINACIÓN</p><h2>¿Soltamos esta idea?</h2><p class="confirm-copy">Esta nota desaparecerá del tablero para todos los dispositivos.</p>
+    <div class="confirm-actions"><button class="keep-button" id="cancel-delete">No, conservar</button><button class="delete-button" id="confirm-delete">Sí, eliminar</button></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+
+
+
